@@ -1,0 +1,17 @@
+﻿El problema presentado en el Desafío 1 consiste en obtener el mensaje original de un texto plano, el cual fue comprimido y luego encriptado. El reto está en que no sabemos cuál método de comprensión fue utilizado. Se nos dio dos opciones: pudo usarse el RLE (Run-Lenght Encoding) o el LZ78. Por lo que se necesita probar ambos a la hora de desencriptar el mensaje.
+El RLE, este algoritmo se basa en reemplazar secuencias de caracteres  repetidos  por un par que indica la cantidad de repeticiones y el símbolo correspondiente. 
+Por ejemplo, el texto AAAAABBBBCC se transforma en 5A4B2C, reduciendo el tamaño.
+Por otro lado, el método LZ78 utiliza un diccionario dinámico para almacenar subcadenas a medida que se procesan y presentan las repeticiones mediante referencias a dicho diccionario.
+Por ejemplo, el texto ABABAB puede representarse guardando la primera “A”, luego la “B”, y después almacenando la referencia a la subcadena “AB” en el diccionario en lugar de volver a escribirla completa.
+
+
+Después, el mensaje comprimido fue encriptado en dos pasos. El primero fue una rotación de bits hacia la izquierda de cada byte con una cantidad de posiciones n, donde n es el valor entre 1 y 7. Por ejemplo,  si el carácter ‘A’ (01000001 en binario) se rota 3 posiciones, se convierte en 00001010. El segundo paso, se aplica la operación XOR con la clave 0x54 (01011010 en binario) y el resultado será un nuevo valor binario, que no se parece al original.
+
+
+Además se nos dio una pista adicional, la cual era un fragmento del mensaje original , el cual me servirá mucho a la hora de comprobar si mi código funciona correctamente , cloro también hay varias restricciones como que no podemos utilizar el tipo de dato string ni estructura  de la STL 
+
+
+Primero tendré que escribir un código que lea archivos .txt, ya que el mensaje encriptado y comprimido estará almacenado en este tipo de archivo. Para esto utilizaré funciones de entrada y salida en C++ trabajando con arreglos de char. se leerá el contenido y se guardará en un arreglo.
+Después tendré que implementar funciones básicas para trabajar con cadenas, como calcular la longitud, copiar, y comparar. Luego comenzaré con la parte de compresión y descompresión.colocare el algoritmo RLE (Run-Length Encoding) Crearé una función que pueda tomar el texto comprimido con RLE y devolver la versión original, por ejemplo, si recibe 5A3B2C deberá transformarlo en AAAAABBBCC. Luego pasaré al algoritmo LZ78,me enfocaré primero en la función de descompresión.
+parte de la encriptación. Primero tendré que hacer una función que realice la rotación de bits hacia la izquierda y hacia la derecha. Por ejemplo, si un byte con valor 01000001 se rota 3 posiciones, la función debe devolver el nuevo valor 00001010. Necesito programar una función que aplique el XOR entre todos los bytes del mensaje y una clave K .
+Finalmente, el programa deberá mostrar por pantalla el mensaje completo reconstruido, el algoritmo de compresión detectado y los parámetros de encriptación.
